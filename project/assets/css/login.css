@@ -1,0 +1,111 @@
+/* Halaman login Birena - memakai variabel warna dari style.css */
+
+body.login-page {
+    min-height: 100vh;
+    background-color: var(--cream);
+    overflow-x: hidden;
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border-top: 5px solid var(--maroon);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(75, 31, 45, 0.10);
+    padding: 32px 32px 28px;
+}
+
+/* Logo berlatar putih: dipotong hanya pada margin putihnya, tidak diubah/ditarik. */
+.login-logo {
+    display: block;
+    width: 170px;
+    max-width: 70%;
+    aspect-ratio: 1.05 / 1;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto 12px;
+}
+
+.login-title {
+    font-size: 1.9rem;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.login-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 14px;
+}
+.login-alert.alert-danger  { background: #f6dcd8; color: #5c1a1a; }
+.login-alert.alert-success { background: #dcefe3; color: #1e5631; }
+.login-alert i { margin-top: 1px; }
+
+/* Input password + tombol tampil/sembunyikan */
+.password-group {
+    position: relative;
+}
+.password-group .form-control {
+    padding-right: 48px;
+}
+.password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 46px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: var(--maroon);
+}
+.password-toggle:focus-visible {
+    outline: 2px solid var(--maroon);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+.login-card .btn-primary {
+    padding: 10px 20px;
+}
+
+.login-footer {
+    margin: 18px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+    .login-card { padding: 24px 20px 22px; }
+    .login-title { font-size: 1.6rem; }
+}

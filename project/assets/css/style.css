@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --maroon: #6D293F;
+    --dark-wine: #4B1F2D;
+    --cream: #F5EFE5;
+    --beige: #E5D8C8;
+    --text-dark: #2C2C2C;
+    --text-muted: #7A7A7A;
+    --white: #FFFFFF;
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 80px;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    margin: 0;
+    overflow-x: hidden;
+    font-size: 15px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--dark-wine);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- LAYOUT SIDEBAR & MAIN CONTENT --- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Sidebar Default (Terbuka) */
+.sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--dark-wine);
+    color: var(--cream);
+    transition: all 0.3s ease;
+    min-height: 100vh;
+    position: fixed;
+    z-index: 1000;
+    overflow-x: hidden;
+}
+
+.sidebar .brand {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Penyesuaian Logo */
+.logo-img {
+    max-width: 100%;
+    max-height: 60px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.sidebar ul.menu {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+}
+
+.sidebar ul.menu li a {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--beige);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+    border-left: 4px solid transparent;
+    white-space: nowrap;
+}
+
+.sidebar ul.menu li a i {
+    font-size: 1.3rem;
+}
+
+.sidebar ul.menu li a:hover, .sidebar ul.menu li a.active {
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    border-left: 4px solid var(--maroon);
+}
+
+.main-content {
+    width: 100%;
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    transition: all 0.3s ease;
+}
+
+/* --- STATE KETIKA SIDEBAR DITUTUP (COLLAPSED) --- */
+.sidebar.collapsed {
+    min-width: var(--sidebar-collapsed-width);
+    max-width: var(--sidebar-collapsed-width);
+}
+.sidebar.collapsed .nav-text {
+    display: none;
+}
+.sidebar.collapsed .brand {
+    padding: 20px 10px;
+}
+.sidebar.collapsed .logo-img {
+    max-height: 40px;
+}
+.sidebar.collapsed ul.menu li a {
+    justify-content: center;
+    padding: 15px 0;
+}
+.main-content.collapsed {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* --- TOPBAR --- */
+.topbar {
+    background: var(--white);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--beige);
+    height: 70px;
+}
+
+.btn-toggle {
+    background: transparent;
+    border: none;
+    color: var(--dark-wine);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.content-wrapper {
+    padding: 30px;
+}
+
+/* --- CUSTOM STYLING LAINNYA --- */
+.btn-primary {
+    background-color: var(--maroon) !important;
+    border-color: var(--maroon) !important;
+    color: var(--white) !important;
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 8px 20px;
+}
+.btn-primary:hover {
+    background-color: var(--dark-wine) !important;
+    border-color: var(--dark-wine) !important;
+}
+.btn-secondary {
+    background-color: var(--beige) !important;
+    border-color: var(--beige) !important;
+    color: var(--dark-wine) !important;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.btn-danger, .btn-warning {
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+}
+.btn-danger { background-color: #a43a3a !important; }
+.btn-warning { background-color: #c98a36 !important; }
+
+.table {
+    background-color: var(--white);
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+.table thead th {
+    background-color: var(--beige);
+    color: var(--dark-wine);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    border-bottom: 2px solid #d4c4b1;
+    padding: 15px;
+    font-size: 1rem;
+}
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0e9df;
+    color: var(--text-dark);
+}
+.table tbody tr:hover {
+    background-color: #faf7f2;
+}
+
+.form-control, .form-select {
+    border: 1px solid var(--beige);
+    border-radius: 6px;
+    padding: 10px 15px;
+    background-color: var(--white);
+    color: var(--text-dark);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 0.2rem rgba(109, 41, 63, 0.15);
+}
+.form-label {
+    font-weight: 600;
+    color: var(--dark-wine);
+    margin-bottom: 8px;
+}
+
+.badge {
+    padding: 6px 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+}
+.bg-danger { background-color: #d98880 !important; color: #5c1a1a !important; }
+.bg-warning { background-color: #f5cba7 !important; color: #7a4c1a !important; }
+.bg-info { background-color: #a9cce3 !important; color: #1a3d5c !important; }
+.bg-success { background-color: #a9dfbf !important; color: #1e5631 !important; }
+
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    background: var(--white);
+}
+
+/* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .sidebar { 
+        margin-left: calc(var(--sidebar-width) * -1); 
+    }
+    .sidebar.active { 
+        margin-left: 0; 
+    }
+    .main-content { 
+        margin-left: 0 !important; 
+    }
+    /* Saat mobile, jika di-collapse, tetap sembunyikan */
+    .sidebar.collapsed {
+        margin-left: calc(var(--sidebar-width) * -1);
+    }
+    .content-wrapper { padding: 15px; }
+}
+
+
+
+/* --- LOGO SIDEBAR (ditambahkan) --- */
+/* File logo berlatar putih dengan margin lebar di kiri-kanan.
+   object-fit: cover hanya memotong tampilan margin putih, gambar tidak diubah/ditarik. */
+.sidebar .brand {
+    height: auto;
+    padding: 18px 20px;
+}
+.sidebar .brand-link {
+    display: block;
+    line-height: 0;
+}
+.sidebar .logo-img {
+    display: block;
+    width: 130px;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: 1.05 / 1;
+    object-fit: cover;
+    object-position: center;
+    background: #ffffff;
+    border-radius: 12px;
+}
+.sidebar.collapsed .brand {
+    padding: 14px 10px;
+}
+.sidebar.collapsed .logo-img {
+    width: 56px;
+    max-height: none;
+    border-radius: 8px;
+}
+
+/* --- TOMBOL KELUAR (ditambahkan) --- */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid var(--beige);
+    color: var(--dark-wine);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-logout:hover {
+    background: var(--maroon);
+    border-color: var(--maroon);
+    color: var(--white);
+}
+
+
+
+/* --- KARTU STATISTIK (KPI) --- */
+.kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #FBF8F1; /* ivory */
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    padding: 20px 22px;
+    height: 100%;
+}
+.kpi-icon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--maroon);
+}
+.kpi-beige { background: #EDE0CC; }
+.kpi-blush { background: #F2DAD6; }
+.kpi-sand  { background: #E6E3D0; }
+.kpi-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.kpi-value {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: var(--maroon);
+    font-weight: 500;
+}
+
+/* --- KARAKTER BIRENA --- */
+/* Gambar asli berukuran 1920x1080 dengan latar transparan.
+   Wrapper hanya memotong area transparan di sekitar karakter; gambar tidak diubah atau ditarik. */
+.birena-char {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+.birena-char img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    display: block;
+}
+.char-hijab { width: 96px; aspect-ratio: 471 / 744; }
+.char-hijab img { width: 407.64%; left: -69.64%; top: -26.48%; }
+.char-boy { width: 84px; aspect-ratio: 447 / 802; }
+.char-boy img { width: 429.53%; left: -207.83%; top: -8.48%; }
+
+/* Bagian Selamat Datang + speech bubble */
+.welcome-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.welcome-char {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+.speech-bubble {
+    position: relative;
+    max-width: 210px;
+    margin-bottom: 40px;
+    background: #FBF8F1;
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--dark-wine);
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    bottom: 14px;
+    width: 10px;
+    height: 10px;
+    background: #FBF8F1;
+    border-top: 1px solid var(--beige);
+    border-right: 1px solid var(--beige);
+    transform: rotate(45deg);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 28px 16px;
+}
+.empty-state .birena-char {
+    margin: 0 auto 12px;
+}
+.empty-state p {
+    margin: 0;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .welcome-char { display: none; }
+    .topbar .user-info > .text-muted { display: none; }
+}
